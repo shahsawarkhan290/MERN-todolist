@@ -31,7 +31,7 @@ res.status(100).json({message:error.message});
 
 router.patch("/:id",async(req,res)=>{
     try{
-const todo= await Todo.find(req.params.body);
+const todo = await Todo.findById(req.params.id);
 if(!todo) return res.status(401).json({message:"Todo is not found"});
 if(req.body.text!== undefined){
 todo.text=req.body.text; }
@@ -40,7 +40,7 @@ res.json(updatedTodo);
 
 res.json(todos);
 } catch(error){
-     res.status(400).json({ message: err.message});
+     res.status(400).json({ message: error.message});
 }
 });
 

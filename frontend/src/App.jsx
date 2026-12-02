@@ -55,6 +55,20 @@ function App() {
     setEditedText(todo.text);
   }
 
+const saveEditTodo = async(id)=>{
+  try{
+  const response= await axios.patch(`/api/todos/${id}`, {
+    text: editedText
+  })
+  setTodos(todos.map((todo) => (todo._id === id ? response.data : todo))) 
+  setEditingTodo(null);
+}catch (error) {
+  console.log("Status:", error.response?.status);
+  console.log("Backend error:", error.response?.data);
+  console.log("Request URL:", error.config?.url);
+}
+}
+
 
   return (
     <div className='min-h-screen
@@ -127,7 +141,7 @@ function App() {
                           <IoClose />
                         </button>
 
-                        <button
+                        <button onClick={()=>saveEditTodo(todo._id)}
                           type="button"
                           className='px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 cursor-pointer'
                         >
@@ -202,5 +216,4 @@ function App() {
     </div>
   )
 }
-
 export default App;
