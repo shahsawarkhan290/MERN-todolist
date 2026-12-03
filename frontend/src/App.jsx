@@ -69,6 +69,14 @@ const saveEditTodo = async(id)=>{
 }
 }
 
+const deleteTodo = async (id) => {
+  try {
+    await axios.delete(`/api/todos/${id}`);
+    setTodos(todos.filter((todo) => todo._id !== id));
+  } catch (error) {
+    console.log("Error deleting todo:", error);
+  }
+};
 
   return (
     <div className='min-h-screen
@@ -143,7 +151,7 @@ const saveEditTodo = async(id)=>{
 
                         <button onClick={()=>saveEditTodo(todo._id)}
                           type="button"
-                          className='px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 cursor-pointer'
+                         className='px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 cursor-pointer transition duration-200'
                         >
                           <MdOutlineDone />
                         </button>
@@ -170,7 +178,7 @@ const saveEditTodo = async(id)=>{
                             {todo.completed && <MdOutlineDone />}
                           </button>
 
-                          <span className='text-gray-400 font-medium'>
+                        <span className='text-gray-800 font-semibold text-base'>
                             {todo.text}
                           </span>
 
@@ -188,7 +196,7 @@ const saveEditTodo = async(id)=>{
                             <MdModeEditOutline />
                           </button>
 
-                          <button
+                          <button onClick={()=> deleteTodo(todo._id)}
                             type="button"
                             className='p-2 text-red-500 hover:text-red-700 rounded-lg
                             hover:bg-blue-50 duration-200'
