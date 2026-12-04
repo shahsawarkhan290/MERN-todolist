@@ -1,8 +1,10 @@
 import express from  "express";
 import mongoose from "mongoose"
+import dotenv from "dotenv";
 import {connectDB} from "./config/db.js";
 import todoRoutes from "./routes/todo.route.js"
 
+dotenv.config();
 const app=express();
 
  app.get("/",(req,res)=>{
