@@ -8,15 +8,23 @@ import cors from "cors";
 
 dotenv.config();
 const app=express();
+import express from "express";
+import cors from "cors";
+
+const app = express();
+
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://mern-todolist-frontend-hv85f1ph1-shah-sawar-khan.vercel.app"
+];
+
 app.use(cors({
-    origin: [
-        "https://mern-todolist-frontend-j6vrqi6ul-shah-sawar-khan.vercel.app",
-        "http://localhost:5173"
-    ]
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
-const PORT=process.env.PORT || 5000;
-
+app.use(express.json());
  app.get("/",(req,res)=>{
 res.send("server is working well");
 });
