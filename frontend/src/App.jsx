@@ -7,7 +7,7 @@ import { IoClose } from "react-icons/io5"
 import { IoClipboardOutline } from "react-icons/io5";
 const API_URL = import.meta.env.VITE_API_URL;
 
-
+console.log("API URL:", API_URL);
 function App() {
   const [newTodo, setNewTodo] = useState("");
   const [todos, setTodos] = useState([]);
