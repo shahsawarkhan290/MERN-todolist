@@ -10,7 +10,8 @@ const app = express();
 
 const allowedOrigins = [
     "http://localhost:5173",
-    "https://mern-todolist-frontend-hv85f1ph1-shah-sawar-khan.vercel.app"
+    "https://mern-todolist-frontend-hv85f1ph1-shah-sawar-khan.vercel.app",
+    "https://mern-todolist-frontend-d5j0ocmn4-shah-sawar-khan.vercel.app"
 ];
 
 app.use(cors({
@@ -18,7 +19,6 @@ app.use(cors({
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
-
 app.use(express.json());
 
 app.get("/", (req, res) => {
