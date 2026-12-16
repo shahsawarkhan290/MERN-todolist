@@ -10,7 +10,7 @@ try{
 const todos= await Todo.find();
 res.json(todos);
 } catch(error){
-     res.status(500).json({ message:message.err});
+     res.status(500).json({message: error.message});
 }
 });
 
@@ -23,7 +23,7 @@ try{
 const newTodo=await todo.save();
 res.status(201).json(newTodo);
 }catch(error){
-res.status(100).json({message:error.message});
+res.status(400).json({message:error.message});
 }
 });
 
@@ -38,7 +38,6 @@ todo.text=req.body.text; }
 const updatedTodo=await todo.save();
 res.json(updatedTodo);
 
-res.json(todos);
 } catch(error){
      res.status(400).json({ message: error.message});
 }
@@ -52,7 +51,7 @@ try {
 res.json({message:"Todo are Delted"});
 
 } catch (error) {
-    res.status(500).json({ message: err.message});
+    res.status(500).json({message: error.message});
 }
 });
 
