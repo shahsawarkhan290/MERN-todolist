@@ -8,12 +8,8 @@ dotenv.config();
 const app = express();
 
 app.use(cors({
-    origin: [
-        "https://mern-todolist-frontend-seven.vercel.app",
-        "https://mern-todolist-frontend-nu0osv1e0-shah-sawar-khan.vercel.app"
-    ],
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    credentials: true
+    origin: "https://mern-todolist-frontend-rosy.vercel.app",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
 }));
 
  app.get("/",(req,res)=>{
