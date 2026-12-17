@@ -6,12 +6,13 @@ import cors from "cors";
 
 dotenv.config();
 const app = express();
-
 app.use(cors({
-    origin: "https://mern-todolist-frontend-rosy.vercel.app",
+    origin: [
+        "https://mern-todolist-frontend-five.vercel.app",
+        "https://mern-todolist-frontend-rosy.vercel.app"
+    ],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
 }));
-
  app.get("/",(req,res)=>{
 res.send("server is working well");
 });
